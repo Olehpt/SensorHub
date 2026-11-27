@@ -25,8 +25,6 @@ bool read_light(){
         return 1;
     }
 
-    std::cout << "BH1750 selected successfully!\n";
-
     uint8_t command = 0x10;
 
     ssize_t bytesWritten = write(fd, &command, 1);

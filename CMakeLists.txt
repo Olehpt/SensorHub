@@ -9,7 +9,13 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(sensorhub
     src/main.cpp
     src/bh1750_light_sensor.cpp
+    src/bmp280_sensor.cpp
 )
+
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GPIOD REQUIRED IMPORTED_TARGET libgpiod)
+
+target_link_libraries(sensorhub PRIVATE PkgConfig::GPIOD)
 
 target_compile_options(sensorhub PRIVATE
     -Wall
