@@ -1,6 +1,6 @@
-#include <iostream>
+bool read_light();
 
 int main(){
-    std::cout << "init" << std::endl;
+    read_light();
     return 0;
 }
