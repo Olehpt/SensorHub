@@ -12,4 +12,5 @@ public:
     Gpio(const char* path, const unsigned int* offsets, size_t count);
     ~Gpio();
     void set_led(unsigned int i, bool state);
+    void reset();
 };

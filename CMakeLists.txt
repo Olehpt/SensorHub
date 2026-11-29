@@ -11,7 +11,9 @@ add_executable(sensorhub
     src/bh1750_light_sensor.cpp
     src/bmp280_sensor.cpp
     src/gpio.cpp
+    src/bh1750.cpp
     include/gpio.hpp
+    include/bh1750.hpp
 )
 
 find_package(PkgConfig REQUIRED)
