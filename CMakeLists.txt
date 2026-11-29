@@ -8,12 +8,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(sensorhub
     src/main.cpp
-    src/bh1750_light_sensor.cpp
-    src/bmp280_sensor.cpp
     src/gpio.cpp
     src/bh1750.cpp
+    src/bmp280.cpp
     include/gpio.hpp
     include/bh1750.hpp
+    include/bmp280.hpp
 )
 
 find_package(PkgConfig REQUIRED)

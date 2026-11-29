@@ -12,7 +12,7 @@ namespace bh1750{
 double read_sensor(const int fd){
     if (fd == -1) throw std::runtime_error("Failed to open I2C device\n");
 
-    if (ioctl(fd, I2C_SLAVE, 0x23) == -1) throw std::runtime_error("Failed to get to bh1750\n");
+    if (ioctl(fd, I2C_SLAVE, 0x23) == -1) throw std::runtime_error("Failed to reach bh1750\n");
 
     uint8_t command = 0x20;
 
