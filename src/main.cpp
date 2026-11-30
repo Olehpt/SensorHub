@@ -29,6 +29,8 @@ void setup_signals(){
 }
 
 int main(){
+    Logger l("log.txt", "measurments.csv");
+    l.info("\n\n\nLogger initialized succesfully, application is on run");
     try{
         setup_signals();
         FD fd("/dev/i2c-1");
@@ -36,15 +38,15 @@ int main(){
         const unsigned int offsets[] = {17, 27, 22};
         Gpio g("/dev/gpiochip4", offsets, sizeof(offsets)/sizeof(int));
 
-        Logger l("log.txt", "measurments.csv");
-
         while(!stop_requested){
             double light = bh1750::read_sensor(fd.get());
             g.set_led(0, 1);
             bmp280::BMP280Measurement m = bmp280::read_sensor(fd.get());
+            l.info("Succesfully recieved measurments");
             g.set_led(1, 1);
             sleep(5);
             l.write_all(m.temperature, m.pressure, light);
+            l.info("Succesfully saved to .csv file");
             g.reset();
             g.set_led(2, 1);
             sleep(3);
@@ -52,12 +54,13 @@ int main(){
         }
     }
     catch(std::exception e){
-        std::cerr << "Fatal error: " << e.what() << '\n';
+        l.error(std::string("Fatal error: ") + e.what());
         return 1;
     }
     catch(...){
-        std::cerr << "Fatal error: unknown exception\n";
+        l.error(std::string("Fatal error: unknown"));
         return 1;
     }
+    l.info("Application is closing succesfully");
     return 0;
 }
