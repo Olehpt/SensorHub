@@ -36,7 +36,7 @@ int main(){
         FD fd("/dev/i2c-1");
 
         const unsigned int offsets[] = {17, 27, 22};
-        Gpio g("/dev/gpiochip4", offsets, sizeof(offsets)/sizeof(int));
+        Gpio g("/dev/gpiochip0", offsets, sizeof(offsets)/sizeof(int));
 
         while(!stop_requested){
             double light = bh1750::read_sensor(fd.get());
@@ -53,7 +53,7 @@ int main(){
             g.reset();
         }
     }
-    catch(std::exception e){
+    catch(const std::exception& e){
         l.error(std::string("Fatal error: ") + e.what());
         return 1;
     }
