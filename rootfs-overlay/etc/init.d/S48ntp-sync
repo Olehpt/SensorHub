@@ -1,0 +1,17 @@
+#!/bin/sh
+
+case "$1" in
+    start)
+        echo "Synchronizing system time..."
+
+        ntpd -n -q -p pool.ntp.org
+
+        if [ $? -eq 0 ]; then
+            echo "System time synchronized."
+        else
+            echo "NTP synchronization failed."
+        fi
+        ;;
+esac
+
+exit 0

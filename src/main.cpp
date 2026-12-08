@@ -30,7 +30,7 @@ void setup_signals(){
 
 int main(){
     Logger l("log.txt", "measurments.csv");
-    l.info("\n\n\nLogger initialized succesfully, application is on run");
+    l.info("Logger initialized succesfully, application is on run");
     try{
         setup_signals();
         FD fd("/dev/i2c-1");
