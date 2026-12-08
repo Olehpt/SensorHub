@@ -54,7 +54,20 @@ start() {
         return 1
     fi
 
-    echo "Wi-Fi initialization started"
+    # Wait for DHCP to assign an IP address.
+    attempt=0
+    while [ "$attempt" -lt 30 ]; do
+        if ip -4 addr show dev "$INTERFACE" | grep -q 'inet '; then
+            echo "Wi-Fi connected. IP address acquired."
+            return 0
+        fi
+
+        sleep 1
+        attempt=$((attempt + 1))
+    done
+
+    echo "WARNING: DHCP timeout. Wi-Fi may not be connected."
+    return 1
 }
 
 stop() {
