@@ -51,4 +51,8 @@ Current release creates temporary files in `/var/lin/sensorhub/.`, which include
 
 You can configure some of options by editing `init.d` scripts or source code.
 
-In future, the plan is to utilize the network components of the existing image to provide data in a user-friendly format. 
+## SensorHubServer
+https://github.com/Olehpt/SensorHubServer.git
+
+Release 1.0.1 uses demo server application, which allow users recieve access to sensors measurmenst & log file, within local network.
+It works as a separate service, which reads data from .csv file & return it as a json.

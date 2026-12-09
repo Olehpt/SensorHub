@@ -1,0 +1,35 @@
+#!/bin/sh
+
+DAEMON=/usr/bin/sensorhub
+PIDFILE=/var/run/sensorhub.pid
+WORKDIR=/var/lib/sensorhub
+SCRIPT=/etc/init.d/S99sensorhub
+
+case "$1" in
+    start)
+        echo "Starting SensorHub..."
+
+        mkdir -p "$WORKDIR"
+        cd "$WORKDIR" || exit 1
+
+        start-stop-daemon -S -b -m -p "$PIDFILE" -x "$DAEMON"
+        ;;
+
+    stop)
+        echo "Stopping SensorHub..."
+        start-stop-daemon -K -p "$PIDFILE"
+        ;;
+
+    restart)
+        "$SCRIPT" stop
+        sleep 1
+        "$SCRIPT" start
+        ;;
+
+    *)
+        echo "Usage: $SCRIPT {start|stop|restart}"
+        exit 1
+        ;;
+esac
+
+exit 0
